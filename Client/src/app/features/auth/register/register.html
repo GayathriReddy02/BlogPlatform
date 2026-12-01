@@ -1,0 +1,107 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Blog Platform</h1>
+
+        <p>Create your account</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+            <!-- Name -->
+            <div class="form-field">
+
+                <label for="name">Full Name</label>
+
+                <input id="name" pInputText type="text" formControlName="displayName" placeholder="Enter your name" />
+
+                @if (
+                registerForm.controls.displayName.invalid &&
+                registerForm.controls.displayName.touched
+                ) {
+                <small class="error">
+                    Enter a valid name
+                </small>
+                }
+
+            </div>
+
+            <!-- Email -->
+            <div class="form-field">
+
+                <label for="email">Email</label>
+
+                <input id="email" pInputText type="email" formControlName="email" placeholder="Enter your email" />
+
+                @if (
+                registerForm.controls.email.invalid &&
+                registerForm.controls.email.touched
+                ) {
+                <small class="error">
+                    Enter a valid email address
+                </small>
+                }
+
+            </div>
+
+            <!-- Password -->
+            <div class="form-field">
+
+                <label for="password">Password</label>
+
+                <p-password inputId="password" formControlName="password" placeholder="Enter your password"
+                    [toggleMask]="true" [feedback]="false" [fluid]="true" />
+
+                @if (
+                registerForm.controls.password.invalid &&
+                registerForm.controls.password.touched
+                ) {
+                <small class="error">
+                    Password must contain at least 8 characters,
+                    uppercase, lowercase, number and special character.
+                </small>
+                }
+
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-field">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <p-password inputId="confirmPassword" formControlName="confirmPassword"
+                    placeholder="Confirm your password" [toggleMask]="true" [feedback]="false" [fluid]="true" />
+
+                @if (
+                registerForm.controls.confirmPassword.invalid &&
+                registerForm.controls.confirmPassword.touched
+                ) {
+                <small class="error">
+                    Confirm your password
+                </small>
+                }
+
+            </div>
+
+            <!-- API Error -->
+            @if (errorMessage()) {
+            <div class="api-error">
+                {{ errorMessage() }}
+            </div>
+            }
+
+            <!-- Register Button -->
+            <p-button label="Register" type="submit" [fluid]="true" [loading]="loading()" [disabled]="loading()" />
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a routerLink="/login">Login</a>
+        </p>
+
+    </div>
+
+</div>

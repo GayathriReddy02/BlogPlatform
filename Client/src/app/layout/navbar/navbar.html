@@ -1,0 +1,45 @@
+<nav class="navbar">
+
+    <div class="brand" routerLink="/articles">
+        <i class="pi pi-book"></i>
+        BlogPlatform
+    </div>
+
+    <div class="nav-links">
+        <a routerLink="/articles">Articles</a>
+
+
+        @if (user?.role === 'author') {
+
+        <a routerLink="/author/dashboard">
+            Dashboard
+        </a>
+
+        <a routerLink="/articles/create">
+            Create Article
+        </a>
+
+        <a routerLink="/tags/manage">
+            Manage Tags
+        </a>
+
+        }
+    </div>
+
+    <div class="user-section">
+
+        @if (user) {
+        <i class="pi pi-user"></i>
+
+        <span>{{ user.displayName }}</span>
+
+        <span class="role">
+            {{ user.role }}
+        </span>
+        }
+
+        <p-button label="Logout" icon="pi pi-sign-out" severity="secondary" [outlined]="true" (onClick)="logout()" />
+
+    </div>
+
+</nav>

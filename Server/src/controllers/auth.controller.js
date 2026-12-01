@@ -40,13 +40,15 @@ const login = async (req, res) => {
         });
 
     } catch (error) {
-    console.error("Login Error:", error);
+        console.error("Login Error:", error);
 
-    res.status(500).json({
-        success: false,
-        message: "Internal server error"
-    });
-}
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.statusCode
+                ? error.message
+                : "Internal server error"
+        });
+    }
 };
 
 

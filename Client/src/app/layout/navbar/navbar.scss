@@ -1,0 +1,38 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px 5%;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #15803d;
+  cursor: pointer;
+}
+
+.nav-links,
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #334155;
+}
+
+.role {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}

@@ -1,0 +1,81 @@
+<app-navbar></app-navbar>
+
+<main class="article-container">
+
+  <p-button label="Back to Articles" icon="pi pi-arrow-left" routerLink="/articles" [text]="true" />
+
+  @if (loading()) {
+
+  <div class="loading-state">
+    <i class="pi pi-spin pi-spinner"></i>
+    <p>Loading article...</p>
+  </div>
+
+  } @else if (errorMessage()) {
+
+  <p class="error">
+    {{ errorMessage() }}
+  </p>
+
+  } @else if (article(); as item) {
+
+  <article>
+
+    <!-- Tags -->
+    <div class="tags">
+
+      @for (tag of item.tags; track tag._id) {
+
+      <p-tag [value]="tag.name" severity="success" />
+
+      }
+
+    </div>
+
+    <!-- Article Title -->
+    <h1>{{ item.title }}</h1>
+
+    <!-- Summary -->
+    <p class="summary">
+      {{ item.summary }}
+    </p>
+
+    <!-- Article Details -->
+    <div class="article-meta">
+
+      <span>
+        <i class="pi pi-user"></i>
+        {{ item.author?.displayName }}
+      </span>
+
+      <span>
+        <i class="pi pi-calendar"></i>
+        {{ item.publishedAt | date:'mediumDate' }}
+      </span>
+
+      <span>
+        <i class="pi pi-clock"></i>
+        {{ item.readingTime }} min read
+      </span>
+
+    </div>
+
+    <hr />
+
+    <!-- Article Content -->
+    <div class="article-body">
+      {{ item.body }}
+    </div>
+
+    <!-- Comments Section -->
+    @if (item.status === 'published') {
+
+    <app-comment-list [articleId]="item._id"></app-comment-list>
+
+    }
+
+  </article>
+
+  }
+
+</main>

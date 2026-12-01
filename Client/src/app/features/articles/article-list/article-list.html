@@ -1,0 +1,152 @@
+<app-navbar></app-navbar>
+
+<main class="page-container">
+
+    <section class="hero">
+
+        <h1>Discover Articles</h1>
+
+        <p>Explore articles from our community.</p>
+
+        @if (currentUser())
+        {
+        <p>
+            Welcome, {{ currentUser()?.displayName }}
+        </p>
+        }
+
+    </section>
+
+    <!-- Search -->
+    <form class="search-container" (ngSubmit)="searchArticles()">
+
+        <input pInputText placeholder="Search by title, summary or tags..." [ngModel]="searchText()"
+            (ngModelChange)="searchText.set($event)" name="search" />
+
+        <p-button label="Search" icon="pi pi-search" type="submit" [disabled]="loading()" />
+
+    </form>
+
+    <!-- Loading State -->
+    @if (loading())
+    {
+
+    <div class="loading-state">
+
+        <i class="pi pi-spin pi-spinner"></i>
+
+        <p>Loading articles...</p>
+
+    </div>
+
+    }
+    @else if (errorMessage())
+    {
+
+    <div class="error">
+
+        {{ errorMessage() }}
+
+        <p-button label="Retry" (onClick)="loadArticles()" />
+
+    </div>
+
+    } @else
+    {
+
+    <div class="section-heading">
+
+        <h2>Latest Articles</h2>
+
+        <span>
+            {{ pagination()?.totalArticles || 0 }} articles
+        </span>
+
+    </div>
+
+    <div class="article-grid">
+
+        @for (article of articles(); track article._id) {
+
+        <p-card>
+
+
+            <div class="tags">
+
+                @for (tag of article.tags; track tag._id) {
+
+                <p-tag [value]="tag.name" severity="success" />
+
+                }
+
+            </div>
+
+            <h2>{{ article.title }}</h2>
+
+            <p class="summary">
+                {{ article.summary }}
+            </p>
+
+            <div class="article-meta">
+
+                <span>
+                    <i class="pi pi-user"></i>
+                    {{ article.author?.displayName }}
+                </span>
+
+                <span>
+                    {{ article.publishedAt | date:'mediumDate' }}
+                </span>
+
+            </div>
+
+            <p>
+                <i class="pi pi-clock"></i>
+                {{ article.readingTime }} min read
+            </p>
+            <p-button label="Read Article" icon="pi pi-arrow-right" iconPos="right"
+                [routerLink]="['/articles/slug', article.slug]" [text]="true" />
+
+        </p-card>
+
+        } @empty {
+
+        <div class="empty-state">
+
+            <h2>No articles found</h2>
+
+            <p>No published articles are available.</p>
+
+        </div>
+
+        }
+
+    </div>
+
+    <!-- Pagination -->
+    @if (pagination(); as page)
+    {
+
+    @if (page.totalPages > 0)
+    {
+
+    <div class="pagination">
+
+        <p-button label="Previous" icon="pi pi-chevron-left" [disabled]="!page.hasPreviousPage"
+            (onClick)="previousPage()" />
+
+        <span>
+            Page {{ page.page }} of {{ page.totalPages }}
+        </span>
+
+        <p-button label="Next" icon="pi pi-chevron-right" iconPos="right" [disabled]="!page.hasNextPage"
+            (onClick)="nextPage()" />
+
+    </div>
+
+    }
+    }
+
+    }
+
+</main>

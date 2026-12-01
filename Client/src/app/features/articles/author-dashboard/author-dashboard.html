@@ -1,0 +1,152 @@
+<app-navbar></app-navbar>
+
+<main class="dashboard-container">
+
+  <div class="dashboard-header">
+
+    <div>
+      <h1>Author Dashboard</h1>
+
+      <p>Create, publish and manage your articles.</p>
+    </div>
+
+    <p-button label="Create Article" icon="pi pi-plus" routerLink="/articles/create" />
+
+  </div>
+
+  @if (successMessage()) {
+
+  <div class="success">
+    {{ successMessage() }}
+  </div>
+
+  }
+
+  @if (errorMessage()) {
+
+  <p class="error">{{ errorMessage() }}</p>
+
+  <p-button label="Retry" (onClick)="loadMyArticles()" />
+
+  } @else if (loading()) {
+
+  <p>Loading articles...</p>
+
+  } @else {
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Articles</p>
+      <h2>{{ totalArticles() }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Published</p>
+      <h2>{{ publishedArticles() }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Drafts</p>
+      <h2>{{ draftArticles() }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Archived</p>
+      <h2>{{ archivedArticles() }}</h2>
+    </div>
+
+  </div>
+
+  <section class="table-container">
+
+    <h2>My Articles</h2>
+
+    <p-table [value]="articles()" [loading]="loading()" [paginator]="true" [rows]="10">
+
+      <ng-template #header>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Created Date</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-article>
+
+        <tr>
+
+          <td>{{ article.title }}</td>
+
+          <td>
+            <p-tag [value]="article.status" [severity]="
+                  article.status === 'published'
+                    ? 'success'
+                    : article.status === 'draft'
+                    ? 'warn'
+                    : 'secondary'
+                " />
+          </td>
+
+          <td>
+            {{ article.createdAt | date:'mediumDate' }}
+          </td>
+
+          <td>
+
+            <div class="article-actions">
+
+              <!-- Edit -->
+
+              <p-button icon="pi pi-pencil" label="Edit" severity="info" [routerLink]="['/articles/edit', article._id]"
+                [text]="true" />
+
+              <!-- Publish -->
+
+              @if (article.status === 'draft') {
+
+              <p-button icon="pi pi-send" label="Publish" severity="success" [text]="true" [disabled]="actionLoading()"
+                (onClick)="publishArticle(article._id)" />
+
+              }
+
+              <!-- Unpublish and Archive -->
+
+              @if (article.status === 'published') {
+
+              <p-button icon="pi pi-eye-slash" label="Unpublish" severity="warn" [text]="true"
+                [disabled]="actionLoading()" (onClick)="unpublishArticle(article._id)" />
+
+              <p-button icon="pi pi-folder" label="Archive" severity="secondary" [text]="true"
+                [disabled]="actionLoading()" (onClick)="archiveArticle(article._id)" />
+
+              }
+
+              <!-- Delete -->
+
+              <p-button icon="pi pi-trash" label="Delete" severity="danger" [text]="true" [disabled]="actionLoading()"
+                (onClick)="deleteArticle(article._id)" />
+
+            </div>
+
+          </td>
+        </tr>
+
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4">
+            No articles found. Create your first article.
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+  </section>
+
+  }
+
+</main>

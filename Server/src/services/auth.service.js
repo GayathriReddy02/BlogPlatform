@@ -17,7 +17,17 @@ const registerUser = async (userData) => {
         throw error;
     }
 
+    // Hash the password
     const hashedPassword = await bcrypt.hash(password, 12);
+
+    // Debug: Before saving
+    console.log("----- REGISTRATION DEBUG -----");
+    console.log("Registration password length:", password.length);
+
+    console.log(
+        "Hash verification before saving:",
+        await bcrypt.compare(password, hashedPassword)
+    );
 
     const user = await User.create({
         displayName,
@@ -26,6 +36,22 @@ const registerUser = async (userData) => {
         role: "reader"
     });
 
+    // Retrieve the saved user from MongoDB
+    const savedUser = await User.findById(user._id)
+        .select("+password");
+
+    console.log("Registered user ID:", String(user._id));
+
+    console.log(
+        "Stored hash unchanged:",
+        savedUser.password === hashedPassword
+    );
+
+    console.log(
+        "Hash verification after saving:",
+        await bcrypt.compare(password, savedUser.password)
+    );
+
     return {
         id: user._id,
         displayName: user.displayName,
@@ -33,7 +59,6 @@ const registerUser = async (userData) => {
         role: user.role
     };
 };
-
 
 const loginUser = async (userData) => {
     const { email, password } = userData;
@@ -44,16 +69,26 @@ const loginUser = async (userData) => {
         email: normalizedEmail
     }).select("+password");
 
+    console.log("----- LOGIN DEBUG -----");
+    console.log("User found:", !!user);
+
     if (!user) {
         const error = new Error("Invalid email or password");
         error.statusCode = 401;
         throw error;
     }
 
+    console.log("Login user ID:", String(user._id));
+    console.log("Stored password exists:", !!user.password);
+    console.log("Login password length:", password.length);
+    console.log("Stored hash length:", user.password?.length);
+
     const isPasswordMatch = await bcrypt.compare(
         password,
         user.password
     );
+
+    console.log("Password matched:", isPasswordMatch);
 
     if (!isPasswordMatch) {
         const error = new Error("Invalid email or password");
@@ -74,4 +109,4 @@ const loginUser = async (userData) => {
     };
 };
 
-module.exports = { registerUser,loginUser };
+module.exports = { registerUser, loginUser };

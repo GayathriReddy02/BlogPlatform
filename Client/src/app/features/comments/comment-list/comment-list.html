@@ -1,0 +1,175 @@
+<section class="comments-section">
+
+    <h2>Comments ({{ comments().length }})</h2>
+
+    <!-- CREATE COMMENT -->
+
+    <form [formGroup]="commentForm" (ngSubmit)="onSubmit()" class="comment-form">
+
+        <textarea pTextarea rows="4" formControlName="content" placeholder="Write your comment..."></textarea>
+
+        @if (
+        commentForm.controls.content.invalid &&
+        commentForm.controls.content.touched
+        ) {
+
+        <small class="error">
+            Comment is required
+        </small>
+
+        }
+
+        <div class="comment-actions">
+
+            <p-button type="submit" label="Post Comment" icon="pi pi-send" [loading]="submitting()"
+                [disabled]="submitting()" />
+
+        </div>
+
+    </form>
+
+    <!-- SUCCESS MESSAGE -->
+
+    @if (successMessage()) {
+
+    <p class="success">
+        {{ successMessage() }}
+    </p>
+
+    }
+
+    <!-- ERROR MESSAGE -->
+
+    @if (errorMessage()) {
+
+    <p class="error">
+        {{ errorMessage() }}
+    </p>
+
+    }
+
+    <!-- READ COMMENTS -->
+
+    @if (loading()) {
+
+    <p>Loading comments...</p>
+
+    } @else {
+
+    <div class="comment-list">
+
+        @for (comment of comments(); track comment._id) {
+
+        <div class="comment-card">
+
+            <div class="comment-header">
+
+                <div class="comment-author">
+
+                    <i class="pi pi-user"></i>
+
+                    <strong>
+                        {{ comment.user?.displayName || 'Unknown user' }}
+                    </strong>
+
+                    @if (isOwner(comment)) {
+                    <span class="own-comment">You</span>
+                    }
+
+                </div>
+
+                <span class="comment-date">
+
+                    {{ comment.createdAt | date:'medium' }}
+
+                </span>
+
+            </div>
+
+            <!-- EDIT COMMENT FORM -->
+
+            @if (editingCommentId() === comment._id) {
+
+            <form [formGroup]="editForm" (ngSubmit)="updateComment(comment)" class="edit-form">
+
+                <textarea pTextarea rows="3" formControlName="content"></textarea>
+
+                @if (
+                editForm.controls.content.invalid &&
+                editForm.controls.content.touched
+                ) {
+
+                <small class="error">
+                    Comment cannot be empty
+                </small>
+
+                }
+
+                <div class="comment-actions">
+
+                    <p-button type="button" label="Cancel" severity="secondary" [outlined]="true"
+                        [disabled]="submitting()" (onClick)="cancelEdit()" />
+
+                    <p-button type="submit" label="Save Changes" icon="pi pi-check" [disabled]="submitting()" />
+
+                </div>
+
+            </form>
+
+            } @else {
+
+            <!-- DISPLAY COMMENT -->
+
+            <p class="comment-content">
+
+                {{ comment.content }}
+
+            </p>
+
+            <!-- CRUD ACTIONS -->
+
+            <div class="comment-actions">
+
+                <!-- EDIT: OWNER ONLY -->
+
+                @if (isOwner(comment)) {
+
+                <p-button label="Edit" icon="pi pi-pencil" severity="info" [text]="true" [disabled]="submitting()"
+                    (onClick)="editComment(comment)" />
+
+                }
+
+                <!-- DELETE: OWNER OR AUTHOR -->
+
+                @if (canDelete(comment)) {
+
+                <p-button label="Delete" icon="pi pi-trash" severity="danger" [text]="true" [disabled]="submitting()"
+                    (onClick)="deleteComment(comment)" />
+
+                }
+
+            </div>
+
+            }
+
+        </div>
+
+        } @empty {
+
+        <div class="empty-comments">
+
+            <i class="pi pi-comments"></i>
+
+            <p>
+                No comments yet. Be the first to comment!
+            </p>
+
+        </div>
+
+        }
+
+    </div>
+
+    }
+
+</section>

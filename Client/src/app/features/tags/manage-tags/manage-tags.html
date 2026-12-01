@@ -1,0 +1,128 @@
+<app-navbar></app-navbar>
+
+<main class="tags-container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Manage Tags</h1>
+            <p>Create, edit and delete article tags.</p>
+        </div>
+
+        <p-button label="Create Tag" icon="pi pi-plus" (onClick)="openCreateDialog()" />
+
+    </div>
+
+    @if (successMessage()) {
+    <div class="success">
+        {{ successMessage() }}
+    </div>
+    }
+
+    @if (errorMessage()) {
+    <div class="error">
+        {{ errorMessage() }}
+    </div>
+    }
+
+    <section class="table-container">
+
+        <h2>All Tags ({{ tags().length }})</h2>
+
+        <p-table [value]="tags()" [loading]="loading()" [paginator]="true" [rows]="10">
+
+            <ng-template #header>
+
+                <tr>
+                    <th>Tag Name</th>
+                    <th>Slug</th>
+                    <th>Actions</th>
+                </tr>
+
+            </ng-template>
+
+            <ng-template #body let-tag>
+
+                <tr>
+
+                    <td>{{ tag.name }}</td>
+
+                    <td>{{ tag.slug }}</td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <p-button icon="pi pi-pencil" label="Edit" severity="info" [text]="true"
+                                (onClick)="openEditDialog(tag)" />
+
+                            <p-button icon="pi pi-trash" label="Delete" severity="danger" [text]="true"
+                                (onClick)="deleteTag(tag)" />
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template #emptymessage>
+
+                <tr>
+                    <td colspan="3">
+                        No tags found. Create your first tag.
+                    </td>
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </section>
+
+    <!-- Create and Edit Dialog -->
+
+    <p-dialog [header]="editingTag() ? 'Edit Tag' : 'Create Tag'" [(visible)]="dialogVisible" [modal]="true"
+        [style]="{ width: '450px', maxWidth: '95vw' }" [closable]="!saving()" [closeOnEscape]="!saving()">
+
+        <form [formGroup]="tagForm" (ngSubmit)="saveTag()">
+
+            <div class="form-field">
+
+                <label for="name">Tag Name *</label>
+
+                <input id="name" pInputText formControlName="name" placeholder="Enter tag name" />
+
+                @if (
+                tagForm.controls.name.invalid &&
+                tagForm.controls.name.touched
+                ) {
+
+                <small class="error">
+                    Tag name is required
+                </small>
+
+                }
+
+            </div>
+
+            @if (dialogError()) {
+            <p class="error">{{ dialogError() }}</p>
+            }
+
+            <div class="dialog-actions">
+
+                <p-button type="button" label="Cancel" severity="secondary" [outlined]="true" [disabled]="saving()"
+                    (onClick)="dialogVisible = false" />
+
+                <p-button type="submit" [label]="editingTag() ? 'Update Tag' : 'Create Tag'" icon="pi pi-save"
+                    [loading]="saving()" [disabled]="saving()" />
+
+            </div>
+
+        </form>
+
+    </p-dialog>
+
+</main>

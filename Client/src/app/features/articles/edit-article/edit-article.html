@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+
+<main class="create-container">
+
+    <p-button label="Back to Dashboard" icon="pi pi-arrow-left" routerLink="/author/dashboard" [text]="true" />
+
+    <div class="page-header">
+        <h1>Edit Article</h1>
+        <p>Update your existing article.</p>
+    </div>
+
+    @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+
+    <p>Loading article...</p>
+
+    } @else if (articleLoaded()) {
+
+    <form class="article-form" [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-field">
+
+            <label for="title">Article Title</label>
+
+            <input id="title" pInputText formControlName="title" />
+
+        </div>
+
+        <div class="form-field">
+
+            <label for="summary">Summary</label>
+
+            <textarea id="summary" pTextarea rows="3" formControlName="summary"></textarea>
+
+        </div>
+
+        <div class="form-field">
+
+            <label for="tags">Tags</label>
+
+            <p-multiselect inputId="tags" [options]="tags()" formControlName="tags" optionLabel="name" optionValue="_id"
+                placeholder="Select tags" [filter]="true" display="chip" />
+
+        </div>
+
+        <div class="form-field">
+
+            <label for="body">Article Content</label>
+
+            <textarea id="body" pTextarea rows="12" formControlName="body"></textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <p-button type="button" label="Cancel" severity="secondary" routerLink="/author/dashboard"
+                [outlined]="true" />
+
+            <p-button type="submit" label="Update Article" icon="pi pi-save" [loading]="saving()"
+                [disabled]="saving() || articleForm.invalid" />
+
+        </div>
+
+    </form>
+
+    } @else {
+
+    <p-button label="Retry" (onClick)="loadArticle()" [disabled]="!articleId" />
+
+    }
+
+</main>

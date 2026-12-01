@@ -1,0 +1,122 @@
+<app-navbar></app-navbar>
+
+<main class="create-container">
+
+    <p-button label="Back to Dashboard" icon="pi pi-arrow-left" routerLink="/author/dashboard" [text]="true" />
+
+    <div class="page-header">
+
+        <h1>Create Article</h1>
+
+        <p>
+            Write and share your knowledge
+            with the community.
+        </p>
+
+    </div>
+
+    <form class="article-form" [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+
+        <!-- Title -->
+
+        <div class="form-field">
+
+            <label for="title">Article Title *</label>
+
+            <input id="title" pInputText formControlName="title" placeholder="Enter article title" />
+
+            @if (
+            articleForm.controls.title.touched &&
+            articleForm.controls.title.invalid
+            ) {
+            <small class="error">
+                Title is required
+            </small>
+            }
+
+        </div>
+
+        <!-- Summary -->
+
+        <div class="form-field">
+
+            <label for="summary">Summary *</label>
+
+            <textarea id="summary" pTextarea rows="3" formControlName="summary"
+                placeholder="Write a short summary"></textarea>
+
+            @if (
+            articleForm.controls.summary.touched &&
+            articleForm.controls.summary.invalid
+            ) {
+            <small class="error">
+                Summary is required
+            </small>
+            }
+
+        </div>
+
+        <!-- Dynamic Tags -->
+
+        <div class="form-field">
+
+            <label for="tags">Tags</label>
+
+            <p-multiselect inputId="tags" [options]="tags()" formControlName="tags" optionLabel="name" optionValue="_id"
+                placeholder="Select tags" [filter]="true" [loading]="tagsLoading()" display="chip" />
+
+            @if (tagError()) {
+            <small class="error">
+                {{ tagError() }}
+            </small>
+
+            <p-button type="button" label="Retry loading tags" [text]="true" (onClick)="loadTags()" />
+            }
+
+        </div>
+
+        <!-- Article Content -->
+
+        <div class="form-field">
+
+            <label for="body">Article Content *</label>
+
+            <textarea id="body" pTextarea rows="12" formControlName="body"
+                placeholder="Start writing your article..."></textarea>
+
+            @if (
+            articleForm.controls.body.touched &&
+            articleForm.controls.body.invalid
+            ) {
+            <small class="error">
+                Article content is required
+            </small>
+            }
+
+        </div>
+
+        <!-- Backend Error -->
+
+        @if (errorMessage()) {
+
+        <p class="error">
+            {{ errorMessage() }}
+        </p>
+
+        }
+
+        <!-- Actions -->
+
+        <div class="form-actions">
+
+            <p-button type="button" label="Cancel" severity="secondary" [outlined]="true"
+                routerLink="/author/dashboard" />
+
+            <p-button type="submit" label="Save as Draft" icon="pi pi-save" [loading]="loading()"
+                [disabled]="loading()" />
+
+        </div>
+
+    </form>
+
+</main>
