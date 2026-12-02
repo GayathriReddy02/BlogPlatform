@@ -20,24 +20,28 @@
 }
 
 .search-container {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: white;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 8px 16px;
-  margin-bottom: 32px;
-}
-
-.search-container i {
-  color: #64748b;
+  width: 100%;
+  margin-bottom: 30px;
 }
 
 .search-container input {
   width: 100%;
-  border: none;
-  box-shadow: none;
+  height: 50px;
+  padding-left: 45px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  color: #64748b;
+  font-size: 16px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .section-heading {

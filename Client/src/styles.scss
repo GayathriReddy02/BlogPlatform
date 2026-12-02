@@ -1,11 +1,22 @@
-@import "primeicons/primeicons.css";
+@import 'primeicons/primeicons.css';
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f5f7fa;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }

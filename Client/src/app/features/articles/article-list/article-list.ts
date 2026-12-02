@@ -18,6 +18,12 @@ import { ArticleService } from '../../../core/services/article';
 
 import { Article, Pagination } from '../../../core/models/article.model';
 
+import { DestroyRef } from '@angular/core';
+
+import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 @Component({
   selector: 'app-article-list',
   standalone: true,
@@ -37,6 +43,9 @@ import { Article, Pagination } from '../../../core/models/article.model';
 export class ArticleList implements OnInit {
   private articleService = inject(ArticleService);
   private authService = inject(Auth);
+  private destroyRef = inject(DestroyRef);
+
+  private searchSubject = new Subject<string>();
 
   articles = signal<Article[]>([]);
 
@@ -53,9 +62,20 @@ export class ArticleList implements OnInit {
   sortOrder = signal('newest');
   currentUser = signal<User | null>(null);
 
+  onSearchChange(value: string): void {
+    this.searchText.set(value);
+
+    this.searchSubject.next(value.trim());
+  }
+
   ngOnInit(): void {
     this.loadCurrentUser();
     this.loadArticles();
+    this.searchSubject
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.searchArticles();
+      });
   }
 
   loadCurrentUser(): void {

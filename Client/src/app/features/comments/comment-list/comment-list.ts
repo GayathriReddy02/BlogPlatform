@@ -89,7 +89,7 @@ export class CommentList implements OnInit {
         if (id !== this.articleId()) {
           return;
         }
-
+        console.log('Comments loaded:', response);
         this.comments.set(response.data);
         this.loading.set(false);
       },

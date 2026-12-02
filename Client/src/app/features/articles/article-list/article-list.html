@@ -18,14 +18,14 @@
     </section>
 
     <!-- Search -->
-    <form class="search-container" (ngSubmit)="searchArticles()">
+    <div class="search-container">
 
-        <input pInputText placeholder="Search by title, summary or tags..." [ngModel]="searchText()"
-            (ngModelChange)="searchText.set($event)" name="search" />
+        <i class="pi pi-search search-icon"></i>
 
-        <p-button label="Search" icon="pi pi-search" type="submit" [disabled]="loading()" />
+        <input pInputText type="text" placeholder="Search by title, summary or tags..." [ngModel]="searchText()"
+            (ngModelChange)="onSearchChange($event)" name="search" />
 
-    </form>
+    </div>
 
     <!-- Loading State -->
     @if (loading())

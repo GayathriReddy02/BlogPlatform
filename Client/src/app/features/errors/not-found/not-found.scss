@@ -1,0 +1,39 @@
+.error-container {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 100px;
+  color: #ef4444;
+  margin: 0;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+p {
+  color: #64748b;
+  margin: 8px 0;
+}
+
+.invalid-route {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+a {
+  background: #10b981;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 20px;
+}

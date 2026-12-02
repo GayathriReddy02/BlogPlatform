@@ -6,29 +6,33 @@
     </div>
 
     <div class="nav-links">
-        <a routerLink="/articles">Articles</a>
 
+        <a routerLink="/articles" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            Articles
+        </a>
 
         @if (user?.role === 'author') {
 
-        <a routerLink="/author/dashboard">
+        <a routerLink="/author/dashboard" routerLinkActive="active">
             Dashboard
         </a>
 
-        <a routerLink="/articles/create">
+        <a routerLink="/articles/create" routerLinkActive="active">
             Create Article
         </a>
 
-        <a routerLink="/tags/manage">
+        <a routerLink="/tags/manage" routerLinkActive="active">
             Manage Tags
         </a>
 
         }
+
     </div>
 
     <div class="user-section">
 
         @if (user) {
+
         <i class="pi pi-user"></i>
 
         <span>{{ user.displayName }}</span>
@@ -36,6 +40,7 @@
         <span class="role">
             {{ user.role }}
         </span>
+
         }
 
         <p-button label="Logout" icon="pi pi-sign-out" severity="secondary" [outlined]="true" (onClick)="logout()" />
